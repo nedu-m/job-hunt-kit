@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stats">
+  <div class="stat"><span class="muted">Total</span><b>{{ stats.total }}</b></div>
+  <div class="stat"><span class="muted">New</span><b>{{ stats.new }}</b></div>
+  <div class="stat"><span class="muted">High Priority</span><b>{{ stats.high }}</b></div>
+  <div class="stat"><span class="muted">Applied</span><b>{{ stats.applied }}</b></div>
+  <div class="stat"><span class="muted">Blocked</span><b>{{ stats.blocked }}</b></div>
+</div>
+
+<div class="panel">
+  <h2>Top Sources</h2>
+  {% for row in by_source %}
+    <span class="pill">{{ row.source }}: {{ row.count }}</span>
+  {% else %}
+    <p class="muted">No jobs collected yet.</p>
+  {% endfor %}
+</div>
+
+<h2>Best Current Jobs</h2>
+<table>
+  <thead><tr><th>Score</th><th>Role</th><th>Signals</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for job in recent %}
+    <tr>
+      <td><b>{{ job.fit_score or "-" }}</b><br><span class="pill {{ job.apply_priority or 'low' }}">{{ job.apply_priority or "unscored" }}</span></td>
+      <td><a href="/view/{{ job.id }}" target="_blank">{{ job.title }}</a><br><span class="muted">{{ job.company }} · {{ job.location }} · {{ job.source }}</span></td>
+      <td>{{ job.one_line or job.signal_reason }}<br><span class="muted">{{ job.stack_match|json_list }}</span></td>
+      <td><a href="/jobs?q={{ job.company }}">Review</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="muted">Run the collector to add jobs.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

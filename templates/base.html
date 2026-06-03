@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Hunt Kit</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#f7f7f4; --text:#1d2329; --muted:#64707d; --line:#d8ddd8; --panel:#ffffff; --accent:#0f766e; --warn:#b45309; --bad:#b91c1c; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#111312; --text:#eef2ee; --muted:#9aa49f; --line:#2b312e; --panel:#181c1a; --accent:#5eead4; --warn:#fbbf24; --bad:#f87171; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; }
+    header { border-bottom:1px solid var(--line); background:var(--panel); }
+    nav { max-width:1180px; margin:0 auto; padding:14px 18px; display:flex; gap:18px; align-items:center; }
+    nav strong { margin-right:auto; }
+    a { color:var(--accent); text-decoration:none; }
+    main { max-width:1180px; margin:0 auto; padding:22px 18px 50px; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin:14px 0 22px; }
+    .stat, .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .stat b { display:block; font-size:24px; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); }
+    th, td { padding:10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { color:var(--muted); font-size:12px; text-transform:uppercase; }
+    .muted { color:var(--muted); }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; border:1px solid var(--line); font-size:12px; }
+    .high { color:var(--accent); } .medium { color:var(--warn); } .low,.skip { color:var(--muted); }
+    form.filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    input, select, button { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--text); }
+    button { cursor:pointer; }
+    .actions { display:flex; gap:6px; flex-wrap:wrap; }
+    .actions form { margin:0; }
+  </style>
+</head>
+<body>
+  <header><nav><strong>Job Hunt Kit</strong><a href="/">Dashboard</a><a href="/jobs">Jobs</a></nav></header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

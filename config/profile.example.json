@@ -1,0 +1,53 @@
+{
+  "profile_name": "Remote Job Seeker",
+  "target_roles": [
+    "frontend engineer",
+    "full stack developer",
+    "automation engineer",
+    "integration engineer",
+    "sales engineer",
+    "solutions engineer",
+    "pre-sales",
+    "revops",
+    "customer success"
+  ],
+  "skills": [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "PostgreSQL",
+    "REST APIs",
+    "Salesforce",
+    "HubSpot",
+    "Zapier",
+    "Make",
+    "Workato"
+  ],
+  "locations": {
+    "preferred": ["worldwide", "global", "remote", "africa", "nigeria", "emea"],
+    "blocked": ["us only", "uk only", "eu only", "canada only", "latam only"]
+  },
+  "cv_text": "Paste the user's CV or profile summary here. Keep it concise but specific: role history, strongest skills, target roles, location/timezone, and work authorization constraints.",
+  "search": {
+    "freshness": "d3",
+    "queries": [
+      "site:lever.co remote (frontend engineer OR full stack developer OR automation engineer)",
+      "site:greenhouse.io remote (frontend engineer OR full stack developer OR automation engineer)",
+      "site:jobs.ashbyhq.com remote (frontend engineer OR full stack developer OR automation engineer)",
+      "site:apply.workable.com remote (frontend engineer OR full stack developer OR automation engineer)"
+    ]
+  },
+  "ats_sources": [
+    {"platform": "ashby", "company": "ashby", "name": "Ashby"},
+    {"platform": "ashby", "company": "notion", "name": "Notion"},
+    {"platform": "ashby", "company": "linear", "name": "Linear"},
+    {"platform": "ashby", "company": "deel", "name": "Deel"},
+    {"platform": "greenhouse", "company": "gitlab", "name": "GitLab"}
+  ],
+  "bulk_slugs": {
+    "greenhouse": ["gitlab", "fingerprint"],
+    "lever": [],
+    "bamboohr": []
+  }
+}

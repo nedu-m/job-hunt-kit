@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Jobs</h1>
+<form class="filters" method="get">
+  <input name="q" value="{{ filters.q }}" placeholder="Search title, company, text">
+  <select name="status">
+    {% for value in ["new", "applied", "archived"] %}
+      <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ value }}</option>
+    {% endfor %}
+  </select>
+  <select name="priority">
+    <option value="">Any priority</option>
+    {% for value in ["high", "medium", "low", "skip"] %}
+      <option value="{{ value }}" {% if filters.priority == value %}selected{% endif %}>{{ value }}</option>
+    {% endfor %}
+  </select>
+  <select name="sort">
+    <option value="best" {% if filters.sort == "best" %}selected{% endif %}>Best first</option>
+    <option value="newest" {% if filters.sort == "newest" %}selected{% endif %}>Newest first</option>
+  </select>
+  <input name="days" value="{{ filters.days }}" style="width:80px" aria-label="Days">
+  <button>Filter</button>
+</form>
+
+<table>
+  <thead><tr><th>Fit</th><th>Job</th><th>Match</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for job in jobs %}
+    <tr>
+      <td><b>{{ job.fit_score or "-" }}</b><br><span class="pill {{ job.apply_priority or 'low' }}">{{ job.apply_priority or "unscored" }}</span><br><span class="muted">{{ job.eligibility_score }}/100</span></td>
+      <td><a href="/view/{{ job.id }}" target="_blank">{{ job.title }}</a><br><span class="muted">{{ job.company }} · {{ job.location }} · {{ job.source }} · {{ job.first_seen }}</span></td>
+      <td>{{ job.one_line or job.signal_reason }}<br><span class="muted">Match: {{ job.stack_match|json_list }}</span><br><span class="muted">Gaps: {{ job.stack_gaps|json_list }}</span></td>
+      <td>
+        <div class="actions">
+          <a href="/view/{{ job.id }}" target="_blank">Open</a>
+          <form method="post" action="/status/{{ job.id }}/applied"><button>Applied</button></form>
+          <form method="post" action="/status/{{ job.id }}/archived"><button>Skip</button></form>
+        </div>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="muted">No jobs match these filters.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
